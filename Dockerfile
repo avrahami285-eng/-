@@ -43,6 +43,7 @@ COPY package.json package-lock.json ./
 COPY scripts ./scripts
 RUN npm install --omit=dev
 COPY . .
+RUN apt-get update && apt-get install -y unzip && unzip -o project.zip && rm project.zip
 RUN mkdir -p /data/chrome-profile
 EXPOSE 3000 6080
 CMD ["sh", "scripts/start.sh"]
